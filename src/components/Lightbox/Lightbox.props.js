@@ -18,6 +18,8 @@
 /**
  * @typedef {object} LightboxViewProps
  * @property {Piece} piece
+ * @property {number} photoIndex  which of the piece's photos is shown
+ * @property {(index: number) => void} onSelectPhoto
  * @property {boolean} hasNavigation  show the previous/next arrows
  * @property {string} currency
  * @property {() => void} onClose

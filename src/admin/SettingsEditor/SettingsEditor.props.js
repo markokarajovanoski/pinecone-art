@@ -1,12 +1,13 @@
-// Form fields in display order, with their input type.
+// Form fields in display order, with their input type. `hint` shows admin.settings.hint.<name>
+// under the field: where visitors see the value.
 export const FIELDS = [
   { name: 'phone', type: 'tel' },
   { name: 'instagram_url', type: 'url' },
   { name: 'facebook_url', type: 'url' },
-  { name: 'email', type: 'email' },
+  { name: 'email', type: 'email', hint: true },
   { name: 'currency', type: 'text' },
-  { name: 'shipping_fee', type: 'number' },
-  { name: 'banner_text', type: 'text' },
+  { name: 'shipping_fee', type: 'number', hint: true },
+  { name: 'banner_text', type: 'text', hint: true },
 ];
 
 /**

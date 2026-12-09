@@ -16,11 +16,16 @@ import { galleryItems } from '../data/galleryData';
 
 const PHOTO_BUCKET = 'piece-photos';
 
+// The settings the site uses (the admin panel's Settings tab), with the values shown until
+// they load or when Supabase isn't connected. fetchCatalog reads exactly these columns.
 export const DEFAULT_SETTINGS = {
   currency: 'MKD',
   instagram_url: null,
   facebook_url: null,
   phone: null,
+  email: null, // shown in the Contact section
+  shipping_fee: null, // delivery price; null when the courier charges the buyer
+  banner_text: null, // notice at the top of the home page
 };
 
 const slugify = (title) =>
@@ -81,7 +86,7 @@ export async function fetchCatalog() {
       .neq('status', 'draft') // a logged-in admin can read drafts, but they don't belong on the site
       .order('sort_order')
       .order('id'),
-    supabase.from('settings').select('currency, instagram_url, facebook_url, phone').maybeSingle(),
+    supabase.from('settings').select(Object.keys(DEFAULT_SETTINGS).join(', ')).maybeSingle(),
   ]);
   const failed = [categories, pieces, settings].find((result) => result.error);
   if (failed) throw failed.error;
@@ -109,24 +114,39 @@ export const SHOW_PRICES = false;
 export function priceLabel(piece, currency, t, lang) {
   if (piece.status === 'sold') return t('price.sold');
   if (!SHOW_PRICES || piece.price == null) return t('price.onRequest');
+  return formatPrice(piece.price, currency, lang);
+}
 
-  let amount = piece.price;
+// "Цена за достава: 150 ден." or "Бесплатна достава"; null when no delivery price is set.
+// Shown even while SHOW_PRICES is false: it is the same for every order.
+export function deliveryLabel(settings, t, lang) {
+  const fee = settings.shipping_fee;
+  if (fee == null) return null;
+  if (fee === 0) return t('delivery.free');
+  return t('delivery.fee', { price: formatPrice(fee, settings.currency, lang) });
+}
+
+// An amount saved in the shop currency, in the currency the visitor's language shows.
+function formatPrice(price, currency, lang) {
+  let amount = price;
   let shown = currency;
   const target = DISPLAY_CURRENCY[lang];
   if (target && UNITS_PER_EURO[currency] && UNITS_PER_EURO[target]) {
-    amount = Math.round((piece.price / UNITS_PER_EURO[currency]) * UNITS_PER_EURO[target]);
+    amount = (price / UNITS_PER_EURO[currency]) * UNITS_PER_EURO[target];
     shown = target;
   }
-  if (shown === 'MKD') return formatDenars(amount);
+  if (shown === 'MKD') return formatDenars(Math.round(amount));
 
+  // Whole units, except small amounts such as a delivery price: 150 ден. is €2.44, not €2.
+  const decimals = amount < 10 && !Number.isInteger(amount) ? 2 : 0;
   try {
     return new Intl.NumberFormat(lang === 'mk' ? 'mk-MK' : 'en-GB', {
       style: 'currency',
       currency: shown,
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
     }).format(amount);
   } catch {
-    return `${amount} ${shown}`; // unknown currency code
+    return `${amount.toFixed(decimals)} ${shown}`; // unknown currency code
   }
 }

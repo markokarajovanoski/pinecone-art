@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import LightboxView from './Lightbox.view';
 
 /** @param {import('./Lightbox.props').LightboxProps} props */
@@ -13,6 +13,16 @@ export default function Lightbox({
   onShare,
   keysEnabled,
 }) {
+  const piece = pieces[currentIndex];
+  // Which of the piece's photos is shown. Every piece opens at its cover, also when the
+  // arrows come back to one whose other photos were being looked at.
+  const [photoIndex, setPhotoIndex] = useState(0);
+  const [photosOf, setPhotosOf] = useState(piece.id);
+  if (photosOf !== piece.id) {
+    setPhotosOf(piece.id);
+    setPhotoIndex(0);
+  }
+
   const handleKeyDown = useCallback(
     (e) => {
       if (!keysEnabled) return; // the order/share sheet on top handles its own keys
@@ -38,7 +48,9 @@ export default function Lightbox({
 
   return (
     <LightboxView
-      piece={pieces[currentIndex]}
+      piece={piece}
+      photoIndex={photoIndex}
+      onSelectPhoto={setPhotoIndex}
       hasNavigation={pieces.length > 1}
       currency={currency}
       onClose={onClose}

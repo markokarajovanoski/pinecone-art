@@ -11,6 +11,7 @@ export default function Contact() {
       instagramUrl={instagramUrl}
       instagramHandle={instagramHandle}
       facebookUrl={facebookUrl}
+      email={settings.email?.trim() || null}
     />
   );
 }

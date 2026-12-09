@@ -1,1 +1,1 @@
-export { default } from './Hero.view';
+export { default } from './Hero.logic';

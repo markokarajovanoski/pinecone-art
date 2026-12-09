@@ -9,7 +9,7 @@
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "upload-photos": "node --env-file=.env.local scripts/upload-site-photos.mjs",
-    "deploy": "vite build && wrangler pages deploy dist --project-name pinecone-art --branch main",
+    "deploy": "node scripts/check-deploy-env.mjs && vite build && wrangler pages deploy dist --project-name pinecone-art --branch main",
     "deploy:functions": "supabase functions deploy notify-new-order --no-verify-jwt --use-api --remote=gjpozmwjpnhtglsqopqb"
   },
   "dependencies": {

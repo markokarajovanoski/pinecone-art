@@ -10,7 +10,7 @@ export default function SettingsEditorView({ form, loadError, saving, message, o
 
   return (
     <form className="admin-card admin-form" onSubmit={onSave}>
-      {FIELDS.map(({ name, type }) => (
+      {FIELDS.map(({ name, type, hint }) => (
         <label key={name} className="admin-field">
           <span>{t(`admin.settings.${name}`)}</span>
           <input
@@ -19,6 +19,7 @@ export default function SettingsEditorView({ form, loadError, saving, message, o
             onChange={(e) => onFieldChange(name, e.target.value)}
             {...(type === 'number' ? { min: 0, step: 1, inputMode: 'numeric' } : {})}
           />
+          {hint && <small className="admin-muted">{t(`admin.settings.hint.${name}`)}</small>}
         </label>
       ))}
       {message && <p className={message.type === 'ok' ? 'admin-ok' : 'admin-error'}>{message.text}</p>}

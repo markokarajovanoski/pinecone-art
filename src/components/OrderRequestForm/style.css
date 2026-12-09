@@ -92,6 +92,11 @@
   line-height: 1.5;
 }
 
+.order-request-delivery {
+  display: block;
+  color: var(--color-text);
+}
+
 .order-request-sent {
   display: flex;
   flex-direction: column;

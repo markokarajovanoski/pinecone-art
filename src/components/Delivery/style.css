@@ -38,6 +38,13 @@
   color: var(--color-accent-light);
 }
 
+.delivery-fee {
+  margin-top: 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-accent-light);
+}
+
 .delivery-badge {
   flex-shrink: 0;
   display: flex;

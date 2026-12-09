@@ -1,7 +1,8 @@
 import { useLanguage } from '../../i18n/languageContext';
 import './style.css';
 
-export default function DeliveryView() {
+/** @param {import('./Delivery.props').DeliveryViewProps} props */
+export default function DeliveryView({ fee }) {
   const { t } = useLanguage();
 
   return (
@@ -14,6 +15,7 @@ export default function DeliveryView() {
             {t('delivery.before')} <strong>Kargo</strong>
             {t('delivery.after')}
           </p>
+          {fee && <p className="delivery-fee">{fee}</p>}
         </div>
         <div className="delivery-badge">
           <span>{t('delivery.shipsWith')}</span>

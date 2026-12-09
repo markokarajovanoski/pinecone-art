@@ -109,7 +109,8 @@
   "lightbox": {
     "close": "Close",
     "previous": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "photo": "Photo {number} of {count}"
   },
   "about": {
     "subtitle": "The Story",
@@ -136,14 +137,17 @@
     "title": "Nationwide Delivery via Kargo",
     "before": "We deliver all of our handcrafted pieces safely across the country through",
     "after": ". Every order is carefully packaged to ensure your artwork arrives in perfect condition. Fast, reliable, and trackable — we've got your piece covered from our studio to your door.",
-    "shipsWith": "Ships with"
+    "shipsWith": "Ships with",
+    "fee": "Delivery: {price}",
+    "free": "Free delivery"
   },
   "contact": {
     "subtitle": "Get in Touch",
     "title": "Interested in a Piece?",
     "description": "Each artwork is one-of-a-kind. Reach out through our social channels to inquire about available pieces or to commission a custom creation.",
     "instagramCta": "Follow our journey →",
-    "facebookCta": "Message us →"
+    "facebookCta": "Message us →",
+    "email": "Or email us at"
   },
   "footer": {
     "text": "© {year} Pinecone Art. All rights reserved. Handcrafted with love."
@@ -219,7 +223,12 @@
       "email": "Email",
       "currency": "Currency (e.g. MKD)",
       "shipping_fee": "Delivery price",
-      "banner_text": "Notice for visitors"
+      "banner_text": "Notice for visitors",
+      "hint": {
+        "email": "Shown in the Contact section of the site. Leave empty to hide it.",
+        "shipping_fee": "In denars. Shown on the site and in the order form. 0 means free delivery; leave empty if the courier charges the buyer.",
+        "banner_text": "Shown at the top of the home page, in both languages, exactly as written. Leave empty to hide it."
+      }
     },
     "orders": {
       "add": "+ New order",

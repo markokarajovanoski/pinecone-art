@@ -2,7 +2,8 @@ import { useCustomOrder } from '../../context/customOrderContext';
 import { useLanguage } from '../../i18n/languageContext';
 import './style.css';
 
-export default function HeroView() {
+/** @param {import('./Hero.props').HeroViewProps} props */
+export default function HeroView({ notice }) {
   const { t } = useLanguage();
   const openCustomOrder = useCustomOrder();
 
@@ -10,6 +11,7 @@ export default function HeroView() {
     <section className="hero" id="home">
       <div className="hero-overlay"></div>
       <div className="hero-content">
+        {notice && <p className="hero-notice">{notice}</p>}
         <p className="hero-subtitle">{t('hero.subtitle')}</p>
         <h1 className="hero-title">
           {t('hero.title1')}<br />{t('hero.title2')}
