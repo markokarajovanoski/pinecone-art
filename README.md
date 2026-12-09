@@ -61,6 +61,20 @@ so it works before the database exists.
 - An order's status drives its pieces: `confirmed`, `shipped` or `delivered` marks them sold,
   `cancelled` makes them available again.
 
+## Shop settings
+
+The admin panel's **Settings** tab edits the `settings` row. Visitors see the changes the
+next time they open the site.
+
+| Setting | Where it shows |
+| --- | --- |
+| Phone | The Viber, WhatsApp and Call buttons when ordering |
+| Instagram / Facebook link | The menu and the Contact section; Facebook also gives the Messenger button |
+| Email | Under the links in the Contact section; hidden when empty |
+| Delivery price | The delivery section and the order form, and it is copied onto each new order. `0` shows "Free delivery"; empty shows nothing (the courier charges the buyer) |
+| Notice for visitors | At the top of the home page, in both languages; hidden when empty |
+| Currency | The currency prices are saved in |
+
 ## Making someone an admin
 
 Create their login in **Authentication → Users**, copy their user id, then run in SQL Editor:
@@ -101,8 +115,10 @@ so pushing to `main` does not change the live site. To publish the current code:
 npm run deploy
 ```
 
-This builds with the Supabase values in `.env.local` and uploads `dist`. The first time on a
-computer, run `npx wrangler login` and click **Allow** in the browser.
+This builds with the Supabase values in `.env.local` and uploads `dist`. If they're missing
+or still the examples from `.env.example`, it stops before building: without them the site
+would show the sample pieces and every order would fail. The first time on a computer, run
+`npx wrangler login` and click **Allow** in the browser.
 
 The admin panel at `/admin` is served by `index.html`: `public/_redirects` handles this on
 Netlify and Cloudflare Pages, `vercel.json` on Vercel.

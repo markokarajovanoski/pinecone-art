@@ -93,6 +93,24 @@
   background: var(--color-bg-dark);
 }
 
+/* How many photos the piece has, when more than one */
+.photo-count {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-white);
+  background: rgba(0, 0, 0, 0.55);
+}
+
 .gallery-info {
   padding: 1.25rem 1.5rem;
 }

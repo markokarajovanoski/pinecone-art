@@ -24,6 +24,16 @@ export default function PieceCardView({ piece, currency, onOpen, onOrder, onShar
               {t(`status.${piece.status}`)}
             </span>
           )}
+          {/* Tells visitors the viewer has more photos of this piece. */}
+          {piece.photos.length > 1 && (
+            <span className="photo-count" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="7" y="7" width="14" height="14" rx="2" />
+                <path d="M3 17V5a2 2 0 0 1 2-2h12" />
+              </svg>
+              {piece.photos.length}
+            </span>
+          )}
           <span className="gallery-overlay" aria-hidden="true">
             <span className="view-btn">{t('gallery.view')}</span>
           </span>

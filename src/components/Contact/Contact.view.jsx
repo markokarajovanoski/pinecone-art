@@ -4,7 +4,7 @@ import { FacebookIcon, InstagramIcon } from '../SocialIcons';
 import './style.css';
 
 /** @param {import('./Contact.props').ContactViewProps} props */
-export default function ContactView({ instagramUrl, instagramHandle, facebookUrl }) {
+export default function ContactView({ instagramUrl, instagramHandle, facebookUrl, email }) {
   const { t } = useLanguage();
   const openCustomOrder = useCustomOrder();
 
@@ -52,6 +52,11 @@ export default function ContactView({ instagramUrl, instagramHandle, facebookUrl
             </a>
           )}
         </div>
+        {email && (
+          <p className="contact-email">
+            {t('contact.email')} <a href={`mailto:${email}`}>{email}</a>
+          </p>
+        )}
       </div>
     </section>
   );

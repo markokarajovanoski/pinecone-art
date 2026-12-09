@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { useCatalog } from '../../context/catalogContext';
 import { useLanguage } from '../../i18n/languageContext';
+import { deliveryLabel } from '../../lib/catalog';
 import { submitOrder } from '../../lib/orders';
 import OrderRequestFormView from './OrderRequestForm.view';
 import { EMPTY_FORM, MAX_QUANTITY } from './OrderRequestForm.props';
@@ -14,7 +16,8 @@ const ERROR_MESSAGES = {
 
 /** @param {import('./OrderRequestForm.props').OrderRequestFormProps} props */
 export default function OrderRequestForm({ piece = null, details = null, showQuantity = false }) {
-  const { t } = useLanguage();
+  const { settings } = useCatalog();
+  const { lang, t } = useLanguage();
   const [form, setForm] = useState(EMPTY_FORM);
   const [state, setState] = useState('idle');
   const [error, setError] = useState(null); // translation keys, so a language switch updates them
@@ -72,6 +75,7 @@ export default function OrderRequestForm({ piece = null, details = null, showQua
       state={state}
       error={error && t(error)}
       fieldErrors={translatedFieldErrors}
+      delivery={deliveryLabel(settings, t, lang)}
       onFieldChange={changeField}
       onSubmit={handleSubmit}
     />

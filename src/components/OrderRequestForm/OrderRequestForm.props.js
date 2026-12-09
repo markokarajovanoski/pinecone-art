@@ -24,6 +24,7 @@ export const EMPTY_FORM = {
  * @property {'idle' | 'sending' | 'sent'} state
  * @property {string | null} error  shown above the send button
  * @property {Record<string, string>} fieldErrors  field name → message, shown under that field
+ * @property {string | null} delivery  the delivery price line; null when none is set
  * @property {(name: string, value: string) => void} onFieldChange
  * @property {(event: import('react').FormEvent) => void} onSubmit
  */

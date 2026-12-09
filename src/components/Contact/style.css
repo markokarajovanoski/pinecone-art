@@ -102,6 +102,22 @@
   margin-top: 0.2rem;
 }
 
+.contact-email {
+  margin-top: 2rem;
+  color: var(--color-text-light);
+}
+
+.contact-email a {
+  color: var(--color-accent-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-email a:hover {
+  color: var(--color-accent);
+}
+
 @media (max-width: 768px) {
   .social-links {
     flex-direction: column;

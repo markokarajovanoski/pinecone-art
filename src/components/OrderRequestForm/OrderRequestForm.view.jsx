@@ -10,6 +10,7 @@ export default function OrderRequestFormView({
   state,
   error,
   fieldErrors,
+  delivery,
   onFieldChange,
   onSubmit,
 }) {
@@ -84,7 +85,10 @@ export default function OrderRequestFormView({
       <button type="submit" className="order-request-submit" disabled={state === 'sending'}>
         {state === 'sending' ? t('orderForm.sending') : t('orderForm.submit')}
       </button>
-      <p className="order-request-pay">{t('orderForm.payNote')}</p>
+      <p className="order-request-pay">
+        {delivery && <strong className="order-request-delivery">{delivery}</strong>}
+        {t('orderForm.payNote')}
+      </p>
     </form>
   );
 }

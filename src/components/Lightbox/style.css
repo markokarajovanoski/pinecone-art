@@ -24,17 +24,67 @@
   align-items: center;
 }
 
-.lightbox-content img {
+/* On short screens the photo is what gets smaller (min-height: 0 lets it shrink), so the
+   thumbnails, caption and buttons always fit. */
+.lightbox-photo {
   max-width: 90vw;
   max-height: 64vh;
+  min-height: 0;
   object-fit: contain;
   border-radius: 8px;
   transform: scale(0.9);
   transition: transform 0.4s ease;
 }
 
-.lightbox.active .lightbox-content img {
+.lightbox.active .lightbox-photo {
   transform: scale(1);
+}
+
+/* A piece with several photos: the photo gives up the room the thumbnails take. */
+.lightbox-content.has-thumbs .lightbox-photo {
+  max-height: calc(64vh - 4.5rem);
+}
+
+.lightbox-thumbs {
+  flex-shrink: 0;
+  display: flex;
+  gap: 0.5rem;
+  max-width: 90vw;
+  margin-top: 0.75rem;
+  padding: 3px; /* room for the outline of the shown photo */
+  overflow-x: auto;
+}
+
+.lightbox-thumb {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  border-radius: 6px;
+  overflow: hidden;
+  opacity: 0.55;
+  outline: 2px solid transparent;
+  outline-offset: 1px;
+  transition: opacity var(--transition), outline-color var(--transition);
+}
+
+.lightbox-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lightbox-thumb:hover,
+.lightbox-thumb.active {
+  opacity: 1;
+}
+
+.lightbox-thumb.active {
+  outline-color: var(--color-white);
+}
+
+.lightbox-thumb:focus-visible {
+  opacity: 1;
+  outline-color: var(--color-accent-light);
 }
 
 .lightbox-caption {

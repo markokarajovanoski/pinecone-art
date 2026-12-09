@@ -1,1 +1,1 @@
-export { default } from './Delivery.view';
+export { default } from './Delivery.logic';
